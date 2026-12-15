@@ -254,13 +254,6 @@ if (!consentBox || consentBox.hidden || alreadyAccepted) {
     setTimeout(startLoader, 450);
   }, { once: true });
 }
-  
-  // Show the waves for at least 1.6 seconds, or 0.4 seconds if reduced motion is on
-  
-  const minTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 2000;
-  const wait = Math.max(0, minTime - performance.now());
-  setTimeout(() => loader.classList.add("done"), wait);
-});
 
 /* ===== Privacy notice: shown once per browser, until the notice changes ===== */
 
