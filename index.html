@@ -4,21 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rhenante Travel &amp; Tours | Discover Samal Island</title>
-  <meta name="description" content="Island tours, waterfalls, beach days and overnight packages in Samal Island, Davao del Norte. Book online.">
-  
-  <!-- Open Graph: controls how your link looks when shared on Facebook/Messenger.
-       Replace og:image with a full https:// link to your own photo when you have one. -->
+  <meta name="description" content="Island hopping, land tours, and joiner packages in Samal Island, Davao del Norte. Book online with Rhenante Travel &amp; Tours.">
+
+  <!-- Open Graph: controls how your link looks when shared on Facebook/Messenger. -->
   
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Samal Island Tours | Rhenante Travel & Tours">
+  <meta property="og:title" content="Samal Island Tours | Rhenante Travel &amp; Tours">
   <meta property="og:description" content="Discover the best of Samal Island. Book your tour online.">
-  <meta property="og:image" content="images/809361443_1750552172856041_823407396285830588_n.jpg">
+  <meta property="og:image" content="https://dexterxzviii.github.io/rhenante-travel-and-tours/images/809361443_1750552172856041_823407396285830588_n.jpg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="icon" href="images/logo.png" type="image/png">
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
   <style>
+    
+    /* Privacy pop-up */
+    
     .consent { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 1.25rem; background: rgba(11, 37, 64, .72); backdrop-filter: blur(4px); }
     .consent[hidden] { display: none; }
     .consent-card { background: #fff; color: #1d2b3a; border-radius: 16px; box-shadow: 0 10px 30px rgba(11, 37, 64, .25); max-width: 480px; padding: 1.75rem; }
@@ -26,10 +31,37 @@
     .consent-card p { color: #5b6b7b; font-size: .95rem; margin: 0 0 .9rem; }
     .consent-card .btn { width: 100%; margin-top: .5rem; }
     .consent.leaving { opacity: 0; transition: opacity .4s; }
+
+    /* Wave loader */
+    
+    .loader {
+      position: fixed; inset: 0; z-index: 1000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #0b2540 0%, #0b6e99 100%);
+      color: #fff; text-align: center; overflow: hidden;
+      transition: opacity .6s ease, visibility .6s;
+      animation: loaderFallback .5s ease 8s forwards;
+    }
+    @keyframes loaderFallback { to { opacity: 0; visibility: hidden; } }
+    .loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-brand { font: 700 1.4rem Poppins, sans-serif; margin-bottom: .4rem; position: relative; z-index: 2; }
+    .loader-text { color: #cfe9f2; font-size: .95rem; margin: 0 0 2.5rem; position: relative; z-index: 2; }
+    .waves { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; }
+    .wave { position: absolute; left: 0; bottom: 0; width: 200%; animation: drift linear infinite; }
+    .wave svg { display: block; width: 100%; height: 100%; }
+    .wave path { fill: #1aa6a0; }
+    .wave-1 { height: 90px; opacity: .35; animation-duration: 8s; }
+    .wave-2 { height: 110px; opacity: .55; animation-duration: 5.5s; }
+    .wave-3 { height: 70px; opacity: .9; animation-duration: 3.5s; }
+    .wave-3 path { fill: #f6efe2; }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
   </style>
 </head>
 <body>
 
+  <!-- Privacy pop-up: shown once per browser -->
+  
   <div id="consent" class="consent" role="dialog" aria-modal="true" aria-labelledby="consent-title" hidden>
     <div class="consent-card">
       <h2 id="consent-title">Before you continue</h2>
@@ -38,196 +70,206 @@
       <button type="button" class="btn btn-primary" id="consent-ok">I understand</button>
     </div>
   </div>
+
+  <!-- Wave loader -->
   
   <div id="loader" class="loader" aria-label="Loading">
-  <div class="loader-brand">🌴 Rhenante Travel &amp; Tours</div>
-  <p class="loader-text">Getting the boat ready...</p>
-  <div class="waves">
+    <div class="loader-brand">🌴 Rhenante Travel &amp; Tours</div>
+    <p class="loader-text">Getting the boat ready...</p>
+    <div class="waves">
       <div class="wave wave-1"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 C1680,120 1920,0 2160,60 C2400,120 2640,0 2880,60 L2880,120 L0,120 Z"/></svg></div>
       <div class="wave wave-2"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 C1680,120 1920,0 2160,60 C2400,120 2640,0 2880,60 L2880,120 L0,120 Z"/></svg></div>
       <div class="wave wave-3"><svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 C1680,120 1920,0 2160,60 C2400,120 2640,0 2880,60 L2880,120 L0,120 Z"/></svg></div>
     </div>
   </div>
-  
-<header class="site-header">
-  <a href="#top" class="logo">🌴 Rhenante Travel &amp; Tours</a>
-  <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#tours">Tours</a>
-    <a href="#why">Why Us</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
-    <a href="#booking" class="nav-cta">Book Your Tour</a>
-  </nav>
-</header>
 
-<section id="top" class="hero">
-  <div class="hero-inner">
-    <p class="eyebrow" data-bind="hero.eyebrow"></p>
-    <h1 data-bind="hero.title"></h1>
-    <p data-bind="hero.subtitle"></p>
-    <a href="#booking" class="btn btn-primary">Book Your Tour</a>
-  </div>
-</section>
+  <header class="site-header">
+    <a href="#top" class="logo"><img id="brand-logo" src="images/logo.png" alt="" class="logo-img"> <span data-bind="brand.name">Rhenante Travel &amp; Tours</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#tours">Tours</a>
+      <a href="#why">Why Us</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#booking" class="nav-cta">Book Your Tour</a>
+    </nav>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow" data-bind="hero.eyebrow"></p>
+      <h1 data-bind="hero.title"></h1>
+      <p data-bind="hero.subtitle"></p>
+      <a href="#booking" class="btn btn-primary">Book Your Tour</a>
+    </div>
+  </section>
 
   <section id="about">
-  <div class="wrap">
-    <h2>About Us</h2>
-    <p>We are a small local tour team based in Samal Island. We started this business to share the places we love with visitors and families.</p>
-  </div> <!-- EDIT THIS -->
-</section>
-
-<section id="tours">
-  <div class="wrap">
-    <h2>Tour Packages</h2>
-    <p class="note">Prices are per pax and may change. Final price is confirmed when we reply to your booking.</p>
-    <div id="tour-grid" class="grid"></div> <!-- Filled automatically from TOURS in script.js -->
-  </div>
-</section>
-
-<section id="why" class="alt">
-  <div class="wrap">
-    <h2>Why Choose Us</h2>
-    <div class="grid">
-      <div class="card-body"><h3>Local Guides</h3><p>Our guides grew up on Samal and know the best spots.</p></div>
-      <div class="card-body"><h3>Safety First</h3><p>Registered Tour Guides, life vests, first aid kit, and a clear plan for every trip.</p></div>
-      <div class="card-body"><h3>Easy Booking</h3><p>Book online or by Messenger, Text Message, and/or Call us through our Phone number.</p></div>
+    <div class="wrap">
+      <h2>About Us</h2>
+      <p>We are a small local tour team based in Samal Island. We started this business to share the places we love with visitors and families.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="gallery">
-  <div class="wrap">
-    <h2>Gallery</h2>
-    <div id="gallery-grid" class="grid gallery"></div>
-  </div>
-</section>
-
-<section id="faq" class="alt">
-  <div class="wrap">
-    <h2>Frequently Asked Questions (FAQs)</h2>
-    <details><summary>How do I get to Samal from Davao City?</summary><p> Add current ferry and vehicle options and check them before publishing.]</p></details> <!-- EDIT THIS -->
-    <details><summary>What should I bring?</summary><p>Swimwear, sunscreen, towel, extra clothes, a dry bag, and cash for entrance fees.</p></details> <!-- EDIT THIS -->
-    <details><summary>What is your cancellation and bad weather policy?</summary><p>Free rescheduling if we cancel due to weather. Cancellations at least 3 days ahead get a refund minus a small fee.]</p></details> <!-- EDIT THIS -->
-    <details><summary>How do payment and deposits work?</summary><p>We confirm your booking first, then send payment instructions. A deposit of 50% is required to hold your date.</p></details> <!-- EDIT THIS -->
-  </div>
-</section>
-
-<section id="booking">
-  <div class="wrap narrow">
-    <h2>Book Your Tour</h2>
-    <p class="note">Submitting this form sends us a request. We will reply to confirm availability and share payment instructions. <strong>No payment is taken online.</strong></p>
-
-    <form id="booking-form" novalidate>
-      <label>Full name
-        <input name="fullname" type="text" autocomplete="name" required>
-        <small class="error" data-error="fullname"></small>
-      </label>
-
-      <div class="two">
-        <label>Contact number
-          <input name="phone" type="tel" placeholder="09XX XXX XXXX" required>
-          <small class="error" data-error="phone"></small>
-        </label>
-        <label>Email
-          <input name="email" type="email" autocomplete="email" required>
-          <small class="error" data-error="email"></small>
-        </label>
-      </div>
-
-      <label>Preferred tour
-        <select name="tour" id="tour" required></select>
-        <small class="error" data-error="tour"></small>
-      </label>
-
-      <div class="two">
-        <label>Preferred date
-          <input name="date" type="date" required>
-          <small class="error" data-error="date"></small>
-        </label>
-        <label>Pick-up location
-          <input name="pickup" type="text" placeholder="e.g., Samal Ferry Wharf, Limao Wharf, Hotel Name, etc." required>
-          <small class="error" data-error="pickup"></small>
-        </label>
-      </div>
-
-      <div class="two">
-        <label>Adults
-          <input name="adults" type="number" min="0" value="0" required>
-          <small class="error" data-error="adults"></small>
-        </label>
-        <label>Children (under 8)
-          <input name="children" type="number" min="0" value="0">
-        </label>
-      </div>
-
-      <label>Special requests
-        <textarea name="requests" rows="3" placeholder="e.g., Allergies, Celebrations, etc."></textarea>
-      </label>
-
-      <div id="estimate" class="estimate" aria-live="polite"></div>
-      <p class="note">Estimate only, pending confirmation.</p>
-
-      <div class="g-recaptcha" data-sitekey="6LeofAEuAAAAANuI64OMkBMlIHK0LWOipn5KEUFW"></div>
-
-      <button type="submit" class="btn btn-primary">Send Booking Request</button>
-      <div id="form-status" class="form-status" role="status"></div>
-
-    </form>
-
-    <h3 class="sub">Or book faster by message</h3>
-    <div class="book-row">
-      <button class="btn btn-ghost" data-book="messenger">Book via Messenger</button>
-      <button class="btn btn-ghost" data-book="text">Text us</button>
-      <button class="btn btn-ghost" data-book="call">Call us</button>
+  <section id="tours">
+    <div class="wrap">
+      <h2>Tour Packages</h2>
+      <p class="note">Prices are per pax and may change. Final price is confirmed when we reply to your booking.</p>
+      <div id="tour-grid" class="grid"></div>
     </div>
-    <p class="note">Messenger opens with your booking details copied. Just paste them into the chat.</p>
+  </section>
 
-    <h3 class="sub">Payment Instructions</h3>
-    <ul id="payment-list" class="info-list"></ul>
-    <p class="note">Deposits and cancellation terms are in the FAQ above.</p>
-  </div>
-</section>
-
-<section id="contact" class="alt">
-  <div class="wrap">
-    <h2>Contact Us</h2>
-    <div id="contact-list" class="info-list"></div>
-    
-    <!-- Google Maps: go to maps.google.com, search your location, Share > Embed a map, then paste the iframe here. -->
-    
-    <div class="map-placeholder"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d692.7728149964322!2d125.75397511228941!3d7.123187870854391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sph!4v1792987913296!5m2!1sen!2sph" width="1200" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  </div>
-</section>
-
-<section id="social">
-  <div class="wrap social-text">
-    <h2>Follow Us</h2>
-    <p>See our latest photos, trip updates, and reviews on social media.</p>
-    <div class="social-buttons">
-      <a href="https://www.facebook.com/rhenante.phadada" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.instagram.com/rhenantetravelandtours.ph" target="_blank" rel="noopener" class="ig">Instagram</a>
+  <section id="why" class="alt">
+    <div class="wrap">
+      <h2>Why Choose Us</h2>
+      <div class="grid">
+        <div class="card-body"><h3>Local Guides</h3><p>Our guides grew up on Samal and know the best spots.</p></div>
+        <div class="card-body"><h3>Safety First</h3><p>Registered Tour Guides, life vests, first aid kit, and a clear plan for every trip.</p></div>
+        <div class="card-body"><h3>Easy Booking</h3><p>Book online or by Messenger, Text Message, and/or Call us through our Phone number.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <p><strong>Rhenante Travel & Tours</strong>· Island Garden City of Samal, Davao del Norte, Philippines</p>
-  <p>Phone: +639651940900 · Email: rhenantetravelandtours@gmail.com</p>
-  <p>© <span id="year"></span> Rhenante Travel & Tours. All rights reserved.</p>
-</footer>
+  <section id="gallery">
+    <div class="wrap">
+      <h2>Gallery</h2>
+      <div id="gallery-grid" class="grid gallery"></div>
+    </div>
+  </section>
 
-<!-- Mobile-only floating message buttons -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <h2>Frequently Asked Questions (FAQs)</h2>
+      <details><summary>How do I get to Samal from Davao City?</summary><p>Message us on Messenger or call us for the current ferry and vehicle options.</p></details>
+      <details><summary>What should I bring?</summary><p>Swimwear, sunscreen, towel, extra clothes, a dry bag, and cash for entrance fees.</p></details>
+      <details><summary>What is your cancellation and bad weather policy?</summary><p>Free rescheduling if we cancel due to weather. Cancellations at least 3 days ahead get a refund minus a small fee.</p></details>
+      <details><summary>How do payment and deposits work?</summary><p>We confirm your booking first, then send payment instructions. A deposit of 50% is required to hold your date.</p></details>
+    </div>
+  </section>
+
+  <!-- Food menu: appears only for tours that include food -->
   
-<div class="float-msg">
-  <a data-href="contact.messengerLink" target="_blank" rel="noopener" class="fb-msg">Messenger</a>
-  <a href="sms:+639606054860" class="sms-msg">Text</a>
-  <a href="tel:+639606054860" class="call-msg">Call</a>
-</div>
+  <section id="menu" class="alt" hidden>
+    <div class="wrap">
+      <h2>Food Menu</h2>
+      <p class="note">Choose food for any tour that includes it. Tick the number of trays you want. Your choices are added to your booking request.</p>
+      <div id="menu-grid" class="grid"></div>
+      <div id="food-summary" class="food-summary">No food selected yet.</div>
+    </div>
+  </section>
 
-<div id="toast" class="toast" role="status"></div>
-<script src="script.js"></script>
+  <section id="booking">
+    <div class="wrap narrow">
+      <h2>Book Your Tour</h2>
+      <p class="note">Submitting this form sends us a request. We will reply to confirm availability and share payment instructions. <strong>No payment is taken online.</strong></p>
+
+      <form id="booking-form" novalidate>
+        <label>Full name
+          <input name="fullname" type="text" autocomplete="name" required>
+          <small class="error" data-error="fullname"></small>
+        </label>
+
+        <div class="two">
+          <label>Contact number
+            <input name="phone" type="tel" placeholder="09XX XXX XXXX" required>
+            <small class="error" data-error="phone"></small>
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required>
+            <small class="error" data-error="email"></small>
+          </label>
+        </div>
+
+        <label>Preferred tour
+          <select name="tour" id="tour" required></select>
+          <small class="error" data-error="tour"></small>
+        </label>
+
+        <div class="two">
+          <label>Preferred date
+            <input name="date" type="date" required>
+            <small class="error" data-error="date"></small>
+          </label>
+          <label>Pick-up location
+            <input name="pickup" type="text" placeholder="e.g., Samal Ferry Wharf, Limao Wharf, Hotel Name, etc." required>
+            <small class="error" data-error="pickup"></small>
+          </label>
+        </div>
+
+        <div class="two">
+          <label>Adults
+            <input name="adults" type="number" min="0" value="0" required>
+            <small class="error" data-error="adults"></small>
+          </label>
+          <label>Children (under 8)
+            <input name="children" type="number" min="0" value="0">
+          </label>
+        </div>
+
+        <label>Special requests
+          <textarea name="requests" rows="3" placeholder="e.g., Allergies, Celebrations, etc."></textarea>
+        </label>
+        <input type="hidden" name="food" value="">
+
+        <div id="estimate" class="estimate" aria-live="polite"></div>
+        <p class="note">Estimate only, pending confirmation.</p>
+
+        <div class="g-recaptcha" data-sitekey="6LeofAEuAAAAANuI64OMkBMlIHK0LWOipn5KEUFW"></div>
+
+        <button type="submit" class="btn btn-primary">Send Booking Request</button>
+        <div id="form-status" class="form-status" role="status"></div>
+      </form>
+
+      <h3 class="sub">Or book faster by message</h3>
+      <div class="book-row">
+        <button class="btn btn-ghost" data-book="messenger">Book via Messenger</button>
+        <button class="btn btn-ghost" data-book="text">Text us</button>
+        <button class="btn btn-ghost" data-book="call">Call us</button>
+      </div>
+      <p class="note">Messenger opens with your booking details copied. Just paste them into the chat.</p>
+
+      <h3 class="sub">Payment Instructions</h3>
+      <ul id="payment-list" class="info-list"></ul>
+      <p class="note">Deposits and cancellation terms are in the FAQ above.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <h2>Contact Us</h2>
+      <div id="contact-list" class="info-list"></div>
+      <div class="map-placeholder"><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d692.7728149964322!2d125.75397511228941!3d7.123187870854391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sph!4v1792987913296!5m2!1sen!2sph" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Map of our location"></iframe></div>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="wrap social-text">
+      <h2>Follow Us</h2>
+      <p>See our latest photos, trip updates, and reviews on social media.</p>
+      <div class="social-buttons">
+        <a href="https://www.facebook.com/rhenante.phadada" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/rhenantetravelandtours.ph" target="_blank" rel="noopener" class="ig">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Rhenante Travel &amp; Tours</strong> · Island Garden City of Samal, Davao del Norte, Philippines</p>
+    <p>Phone: +639651940900 · Email: rhenantetravelandtours@gmail.com</p>
+    <p>© <span id="year"></span> Rhenante Travel &amp; Tours. All rights reserved.</p>
+  </footer>
+
+  <!-- Mobile floating message buttons -->
+  
+  <div class="float-msg">
+    <a data-href="contact.messengerLink" target="_blank" rel="noopener" class="fb-msg">Messenger</a>
+    <a href="sms:+639606054860" class="sms-msg">Text</a>
+    <a href="tel:+639606054860" class="call-msg">Call</a>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
 </body>
 </html>
