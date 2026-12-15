@@ -240,3 +240,27 @@ window.addEventListener("load", () => {
   const wait = Math.max(0, minTime - performance.now());
   setTimeout(() => loader.classList.add("done"), wait);
 });
+
+/* ===== Privacy notice: shown once per browser, until the notice changes ===== */
+
+(() => {
+  const VERSION = "1"; // change to "2" when you update the privacy notice
+  const KEY = "rhenante_privacy_ack_" + VERSION;
+  const box = document.getElementById("consent");
+  if (!box) return;
+
+  let accepted = false;
+  try { accepted = localStorage.getItem(KEY) === "yes"; } catch {}
+  if (accepted) return;
+
+  box.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.getElementById("consent-ok").addEventListener("click", () => {
+    try { localStorage.setItem(KEY, "yes"); } catch {}
+    box.classList.add("leaving");
+    setTimeout(() => {
+      box.hidden = true;
+      document.body.style.overflow = "";
+    }, 400);
+  });
+})();
