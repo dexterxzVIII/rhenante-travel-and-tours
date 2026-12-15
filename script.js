@@ -228,11 +228,32 @@ Name: ${el.fullname.value || "(not given)"}`;
 
 init().catch(() => toast("Could not load site content. Please refresh the page."));
 
-/* ===== Hide the wave loader once the page is ready ===== */
+/* ===== Loader starts after the privacy notice is accepted ===== */
 
-window.addEventListener("load", () => {
+function startLoader() {
   const loader = document.getElementById("loader");
   if (!loader) return;
+  const minTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 1600;
+  setTimeout(() => loader.classList.add("done"), minTime);
+}
+
+// Show the loader only after the notice is accepted, or right away if it was already accepted
+
+const consentBox = document.getElementById("consent");
+const alreadyAccepted = (() => {
+  try { return localStorage.getItem("rhenante_privacy_ack_1") === "yes"; } catch { return false; }
+})();
+
+if (!consentBox || consentBox.hidden || alreadyAccepted) {
+  window.addEventListener("load", startLoader);
+} else {
+  document.getElementById("consent-ok").addEventListener("click", () => {
+    
+    // Wait for the notice to fade out, then run the loader
+    
+    setTimeout(startLoader, 450);
+  }, { once: true });
+}
   
   // Show the waves for at least 1.6 seconds, or 0.4 seconds if reduced motion is on
   
