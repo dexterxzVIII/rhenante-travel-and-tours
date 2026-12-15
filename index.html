@@ -18,6 +18,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=5">
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <style>
+    .consent { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 1.25rem; background: rgba(11, 37, 64, .72); backdrop-filter: blur(4px); }
+    .consent[hidden] { display: none; }
+    .consent-card { background: #fff; color: #1d2b3a; border-radius: 16px; box-shadow: 0 10px 30px rgba(11, 37, 64, .25); max-width: 480px; padding: 1.75rem; }
+    .consent-card h2 { font: 700 1.4rem Poppins, sans-serif; color: #0b2540; margin: 0 0 .75rem; }
+    .consent-card p { color: #5b6b7b; font-size: .95rem; margin: 0 0 .9rem; }
+    .consent-card .btn { width: 100%; margin-top: .5rem; }
+    .consent.leaving { opacity: 0; transition: opacity .4s; }
+  </style>
 </head>
 <body>
 
