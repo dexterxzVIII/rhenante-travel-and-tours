@@ -8,6 +8,7 @@ const getPath = (obj, path) => path.split(".").reduce((o, k) => o?.[k], obj);
 
 function toast(msg) {
   const t = $("#toast");
+  if (!t) return;
   t.textContent = msg;
   t.classList.add("show");
   setTimeout(() => t.classList.remove("show"), 2500);
@@ -27,7 +28,7 @@ async function init() {
   const CFG = await fetch("site-config.json", { cache: "no-store" }).then(r => r.json());
   const TOURS = Object.fromEntries(CFG.tours.map(t => [t.id, t]));
 
-  // Fill text, links, and the hero photo from the config
+  // Text, links, and the hero photo come from the config
   
   $$("[data-bind]").forEach(n => {
     const v = getPath(CFG, n.dataset.bind);
@@ -39,36 +40,73 @@ async function init() {
   });
   document.documentElement.style.setProperty("--hero-img", `url("${CFG.hero.image}")`);
 
-    // Contact and payment lists (managed in the editor)
+  // Logo in the header and the browser tab
+  
+  if (CFG.brand?.logo) {
+    const logo = $("#brand-logo");
+    const icon = $("#brand-icon");
+    if (logo) logo.src = CFG.brand.logo;
+    if (icon) icon.href = CFG.brand.logo;
+  }
+
+  // Payment and contact lists
   
   const payList = $("#payment-list");
   if (payList && CFG.payment?.methods) {
-    payList.innerHTML = CFG.payment.methods.map(m => `<li><strong>${m.label}:</strong> ${m.details}</li>`).join("");
+    payList.innerHTML = CFG.payment.methods
+      .map(m => `<li><strong>${m.label}:</strong> ${m.details}</li>`).join("");
   }
   const contactList = $("#contact-list");
   if (contactList && CFG.contact?.lines) {
-    contactList.innerHTML = CFG.contact.lines.map(l => `<p>${l.label}: ${l.value}</p>`).join("");
+    contactList.innerHTML = CFG.contact.lines
+      .map(l => `<p>${l.label}: ${l.value}</p>`).join("");
   }
 
-  // Tour cards, gallery, and tour dropdown
+  // Tour cards with inclusions, exclusions, and food
   
-  $("#tour-grid").innerHTML = CFG.tours.map(t => `
+  $("#tour-grid").innerHTML = CFG.tours.map(t => {
+    const inc = (t.inclusions || []).map(i => `<li>${i.text}</li>`).join("");
+    const exc = (t.exclusions || []).map(e => `<li>${e.text}</li>`).join("");
+    const food = t.food?.included
+      ? `<li>With food: ${t.food.details}</li>`
+      : `<li>Without food</li>`;
+    return `
     <article class="card">
       <img src="${t.img}" alt="${t.name} photo" loading="lazy">
       <div class="card-body">
         <h3>${t.name}</h3>
         <p>${t.desc}</p>
-        <ul class="meta"><li>Duration: ${t.duration}</li><li>Includes: ${t.includes}</li></ul>
+        <ul class="meta"><li>Duration: ${t.duration}</li>${food}</ul>
+        <div class="incl">
+          ${inc ? `<h4>Inclusions</h4><ul>${inc}</ul>` : ""}
+          ${exc ? `<h4>Exclusions</h4><ul class="no">${exc}</ul>` : ""}
+        </div>
         <p class="price">Starts at ${peso(t.adult)} per adult</p>
         <button class="btn btn-primary" data-tour="${t.id}">Book this tour</button>
         <div class="share">
           <button data-share="facebook">Facebook</button>
           <button data-share="messenger">Messenger</button>
+          <button data-share="copy">Copy link</button>
         </div>
       </div>
-    </article>`).join("");
-  $("#gallery-grid").innerHTML = CFG.gallery.map(g => `<img src="${g.src}" alt="${g.alt}" loading="lazy">`).join("");
+    </article>`;
+  }).join("");
 
+  // Choose food button on tours that include food
+  
+  $$("#tour-grid [data-tour]").forEach(b => {
+    if (TOURS[b.dataset.tour]?.food?.included) {
+      b.insertAdjacentHTML("afterend", ` <button class="btn btn-ghost food-go">Choose food</button>`);
+    }
+  });
+
+  // Gallery
+  
+  $("#gallery-grid").innerHTML = CFG.gallery
+    .map(g => `<img src="${g.src}" alt="${g.alt}" loading="lazy">`).join("");
+
+  // Booking form setup
+  
   const form = $("#booking-form");
   const el = form.elements;
   el.tour.innerHTML = `<option value="">Choose a tour</option>` +
@@ -76,6 +114,8 @@ async function init() {
   el.date.min = todayISO();
   $("#year").textContent = new Date().getFullYear();
 
+  // Price estimate
+  
   function estimate() {
     const t = TOURS[el.tour.value];
     const adults = +el.adults.value || 0;
@@ -84,9 +124,9 @@ async function init() {
       ? "Choose a tour and number of adults to see an estimate."
       : `Estimated total: ${peso(t.adult * adults + t.child * children)} (pending confirmation)`;
   }
-  form.addEventListener("input", estimate);
-  form.addEventListener("change", estimate);
 
+  // Validation
+  
   function validate() {
     const errs = {};
     const phone = el.phone.value.replace(/[\s-]/g, "");
@@ -101,6 +141,8 @@ async function init() {
     return Object.keys(errs).length === 0;
   }
 
+  // Message used by the Messenger, Text, and Call buttons
+  
   function bookingMessage() {
     const t = TOURS[el.tour.value];
     return `Hi! I'd like to book a tour.
@@ -110,6 +152,68 @@ Adults: ${el.adults.value || 0}, Children: ${el.children.value || 0}
 Pick-up: ${el.pickup.value || "(not given)"}
 Name: ${el.fullname.value || "(not given)"}`;
   }
+
+  // Food menu: shared for all food tours, with trays and quantities
+  
+  const menu = CFG.menu || [];
+  const foodPicks = {};
+
+  function updateFood() {
+    const parts = [];
+    menu.forEach((m, i) => {
+      const q = foodPicks[i] || 0;
+      if (q > 0) parts.push(`${m.name} x${q} (${m.serves})`);
+    });
+    if (el.food) el.food.value = parts.join("; ");
+    $("#food-summary").textContent = parts.length
+      ? "Your selection: " + parts.join(", ")
+      : "No food selected yet.";
+  }
+
+  $("#menu-grid").innerHTML = menu.map((m, i) => `
+    <article class="card">
+      <img src="${m.img || "https://placehold.co/600x400?text=Food"}" alt="${m.name} photo" loading="lazy">
+      <div class="card-body">
+        <h3>${m.name}</h3>
+        <p class="serves">${m.serves}</p>
+        <p>${m.desc}</p>
+        <label class="qty">Trays
+          <input type="number" min="0" max="10" value="0" data-qty="${i}">
+        </label>
+      </div>
+    </article>`).join("");
+
+  $$("[data-qty]").forEach(inp => inp.addEventListener("input", () => {
+    foodPicks[inp.dataset.qty] = Math.max(0, parseInt(inp.value, 10) || 0);
+    updateFood();
+  }));
+
+  // Show the food menu only when the selected tour includes food
+  
+  function toggleMenu() {
+    const t = TOURS[el.tour.value];
+    const show = !!(t && t.food?.included);
+    $("#menu").hidden = !show;
+    if (!show && Object.keys(foodPicks).length) {
+      Object.keys(foodPicks).forEach(k => delete foodPicks[k]);
+      $$("[data-qty]").forEach(inp => (inp.value = 0));
+      updateFood();
+    }
+  }
+
+  // Clear food choices after the form resets
+  
+  form.addEventListener("reset", () => setTimeout(() => {
+    Object.keys(foodPicks).forEach(k => delete foodPicks[k]);
+    $$("[data-qty]").forEach(inp => (inp.value = 0));
+    updateFood();
+    toggleMenu();
+  }));
+
+  form.addEventListener("input", () => { estimate(); toggleMenu(); });
+  form.addEventListener("change", () => { estimate(); toggleMenu(); });
+  estimate();
+  toggleMenu();
 
   // Booking form submission
   
@@ -156,7 +260,7 @@ Name: ${el.fullname.value || "(not given)"}`;
     }
   });
 
-    // Messenger, Text, and Call buttons in the booking area
+  // Messenger, Text, and Call buttons in the booking area
   
   $$("[data-book]").forEach(btn => btn.addEventListener("click", async () => {
     const msg = bookingMessage();
@@ -174,7 +278,7 @@ Name: ${el.fullname.value || "(not given)"}`;
     }
   }));
 
-  // Share and "Book this tour" buttons on the tour cards
+  // Share buttons on the tour cards
   
   function shareTo(kind) {
     const page = location.href.split("#")[0];
@@ -183,16 +287,22 @@ Name: ${el.fullname.value || "(not given)"}`;
     if (kind === "messenger") window.open(`https://www.facebook.com/dialog/send?link=${url}&app_id=${CFG.contact.fbAppId}&redirect_uri=${url}`, "_blank", "noopener");
     if (kind === "copy") copyText(page).then(() => toast("Link copied!"));
   }
+
+  // One click handler for the tour cards: book, choose food, and share
+  
   $("#tour-grid").addEventListener("click", e => {
-    const bookBtn = e.target.closest("[data-tour]");
-    if (bookBtn) {
-      el.tour.value = bookBtn.dataset.tour;
+    const food = e.target.closest(".food-go");
+    const book = e.target.closest("[data-tour]");
+    const share = e.target.closest("[data-share]");
+    if (food || book) {
+      const card = (food || book).closest("article");
+      el.tour.value = card.querySelector("[data-tour]").dataset.tour;
       estimate();
-      $("#booking").scrollIntoView({ behavior: "smooth" });
+      toggleMenu();
+      $(food ? "#menu" : "#booking").scrollIntoView({ behavior: "smooth" });
       return;
     }
-    const shareBtn = e.target.closest("[data-share]");
-    if (shareBtn) shareTo(shareBtn.dataset.share);
+    if (share) shareTo(share.dataset.share);
   });
 
   // Mobile menu and header shadow
@@ -226,55 +336,43 @@ Name: ${el.fullname.value || "(not given)"}`;
   }
 }
 
-init().catch(() => toast("Could not load site content. Please refresh the page."));
+/* ===== Loader and privacy notice ===== */
 
-/* ===== Loader starts after the privacy notice is accepted ===== */
+const PRIVACY_KEY = "rhenante_privacy_ack_1"; // change "1" to "2" when the notice changes
 
 function startLoader() {
   const loader = document.getElementById("loader");
   if (!loader) return;
-  const minTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 1600;
+  const minTime = matchMedia("(prefers-reduced-motion: reduce)").matches ? 400 : 2000;
   setTimeout(() => loader.classList.add("done"), minTime);
 }
 
-// Show the loader only after the notice is accepted, or right away if it was already accepted
-
-const consentBox = document.getElementById("consent");
-const alreadyAccepted = (() => {
-  try { return localStorage.getItem("rhenante_privacy_ack_1") === "yes"; } catch { return false; }
-})();
-
-if (!consentBox || consentBox.hidden || alreadyAccepted) {
-  window.addEventListener("load", startLoader);
-} else {
-  document.getElementById("consent-ok").addEventListener("click", () => {
-    
-    // Wait for the notice to fade out, then run the loader
-    
-    setTimeout(startLoader, 450);
-  }, { once: true });
-}
-
-/* ===== Privacy notice: shown once per browser, until the notice changes ===== */
-
-(() => {
-  const VERSION = "1"; // change to "2" when you update the privacy notice
-  const KEY = "rhenante_privacy_ack_" + VERSION;
+(function setupIntro() {
   const box = document.getElementById("consent");
-  if (!box) return;
-
   let accepted = false;
-  try { accepted = localStorage.getItem(KEY) === "yes"; } catch {}
-  if (accepted) return;
+  try { accepted = localStorage.getItem(PRIVACY_KEY) === "yes"; } catch {}
 
+  // Already accepted, or no notice on the page: run the loader right away
+  
+  if (!box || accepted) {
+    if (document.readyState === "complete") startLoader();
+    else window.addEventListener("load", startLoader);
+    return;
+  }
+
+  // Show the notice first; the loader starts after "I understand"
+  
   box.hidden = false;
   document.body.style.overflow = "hidden";
   document.getElementById("consent-ok").addEventListener("click", () => {
-    try { localStorage.setItem(KEY, "yes"); } catch {}
+    try { localStorage.setItem(PRIVACY_KEY, "yes"); } catch {}
     box.classList.add("leaving");
     setTimeout(() => {
       box.hidden = true;
       document.body.style.overflow = "";
+      startLoader();
     }, 400);
-  });
+  }, { once: true });
 })();
+
+init().catch(() => toast("Could not load site content. Please refresh the page."));
