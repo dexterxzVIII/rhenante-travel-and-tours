@@ -256,10 +256,13 @@
   </section>
 
   <footer>
-    <p><strong>Rhenante Travel &amp; Tours</strong> · Island Garden City of Samal, Davao del Norte, Philippines</p>
-    <p>Phone: +639651940900 · Email: rhenantetravelandtours@gmail.com</p>
-    <p>© <span id="year"></span> Rhenante Travel &amp; Tours. All rights reserved.</p>
-  </footer>
+  <p><strong data-bind="brand.name"></strong> · <span data-bind="footer.text"></span></p>
+  <p>Phone: <span data-bind="footer.phone"></span> · Email: <span data-bind="footer.email"></span></p>
+  <div class="copy-bar">
+    <span>© <span id="year"></span> <span data-bind="brand.name"></span>. All rights reserved.</span>
+    <span class="copy-links"><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
 
   <!-- Mobile floating message buttons -->
   
