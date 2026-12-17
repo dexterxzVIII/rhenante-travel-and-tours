@@ -29,6 +29,22 @@
   </fieldset>
 
   <div id="editor" hidden>
+
+    <div id="visual" class="visual">
+    <div class="visual-bar">
+    <p class="note" id="visual-msg">Loading your website preview...</p>
+    <div class="visual-actions">
+      <button type="button" class="btn btn-primary" id="visual-save">Save changes to website</button>
+      <button type="button" class="btn btn-ghost" id="visual-discard">Discard unsaved changes</button>
+    </div>
+  </div>
+  
+<div class="preview-wrap">
+    <iframe id="preview" title="Website preview" src="about:blank"></iframe>
+  </div>
+  <p class="note">Tap any text, price, or contact line in the preview to edit it. Photos, gallery, food menu, and lists are still in the form below for now.</p>
+</div>
+    
     <div id="fields"></div>
     <div class="bar">
       <button class="btn btn-primary" id="save">Save changes to website</button>
