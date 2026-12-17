@@ -428,3 +428,37 @@ a:hover { color: var(--teal); }
 #booking h3.sub {
   margin-top: 2.5rem;
 }
+
+/* ===== Tour layout: featured first tour, alternating rows ===== */
+#tour-grid { display: flex; flex-direction: column; gap: 2.5rem; }
+#tour-grid > .card { position: relative; }
+#tour-grid > .card:first-child { box-shadow: 0 18px 40px rgba(11, 37, 64, .18); }
+#tour-grid > .card:first-child::before {
+  content: "Featured"; position: absolute; top: 1rem; left: 1rem; z-index: 2;
+  background: var(--green); color: #fff; font: 600 .78rem "Poppins", sans-serif;
+  padding: .3rem .75rem; border-radius: 999px;
+}
+
+@media (min-width: 900px) {
+  #tour-grid > .card { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  #tour-grid > .card img { aspect-ratio: auto; height: 100%; min-height: 320px; }
+  #tour-grid > .card:nth-child(even) img { order: 2; }
+  #tour-grid > .card:nth-child(even) .card-body { order: 1; }
+  #tour-grid > .card:first-child img { min-height: 440px; }
+  #tour-grid > .card:first-child .card-body { padding: 2rem; justify-content: center; }
+  #tour-grid > .card:first-child h3 { font-size: 1.6rem; }
+}
+
+/* ===== Contact details in columns ===== */
+#contact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+#contact-list > p {
+  background: #fff; border-radius: 12px; padding: 1rem 1.1rem; margin: 0;
+  box-shadow: var(--shadow); word-break: break-word;
+}
+
+/* ===== Copyright bar ===== */
+.copy-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem;
+  margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .85rem;
+}
+.copy-links a { margin-left: .75rem; }
