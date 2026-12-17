@@ -193,23 +193,29 @@ Name: ${el.fullname.value || "(not given)"}`;
     updateFood();
   }));
 
-  // Show the food menu only when the selected tour includes food
-  
+    // Food tick box: trays stay visible, but can only be picked when ticked
+  const foodTick = $("#food-tick");
   function toggleMenu() {
-    const t = TOURS[el.tour.value];
-    const show = !!(t && t.food?.included);
-    $("#menu").hidden = !show;
-    if (!show && Object.keys(foodPicks).length) {
+    const on = !!(foodTick && foodTick.checked);
+    const menuBox = $("#menu");
+    if (menuBox) {
+      menuBox.hidden = false;
+      menuBox.classList.toggle("food-off", !on);
+    }
+    $$("[data-qty]").forEach(inp => (inp.disabled = !on));
+    if (!on && Object.keys(foodPicks).length) {
       Object.keys(foodPicks).forEach(k => delete foodPicks[k]);
       $$("[data-qty]").forEach(inp => (inp.value = 0));
       updateFood();
     }
   }
+  foodTick?.addEventListener("change", toggleMenu);
 
   // Clear food choices after the form resets
   
   form.addEventListener("reset", () => setTimeout(() => {
     Object.keys(foodPicks).forEach(k => delete foodPicks[k]);
+        if (foodTick) foodTick.checked = false;
     $$("[data-qty]").forEach(inp => (inp.value = 0));
     updateFood();
     toggleMenu();
