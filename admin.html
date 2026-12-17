@@ -6,6 +6,9 @@
   <meta name="robots" content="noindex">
   <title>Site Editor | Rhenante Travel & Tours</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="admin-manifest.json">
+  <meta name="theme-color" content="#0b2540">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
   <style>
     .admin { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem; }
     .admin [hidden] { display: none !important; }
@@ -14,6 +17,9 @@
     .admin .thumb { width: 180px; border-radius: 10px; }
     .admin .bar { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
     .admin .bar .btn, .admin fieldset > .btn { margin-top: .25rem; }
+    .row-bar { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+    .row-bar .btn { min-height: 38px; padding: .5rem .9rem; font-size: .88rem; }
+    .row-bar .btn:disabled { opacity: .4; cursor: not-allowed; }
     .visual { margin-bottom: 1.5rem; }
     .visual-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
     .visual-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -34,22 +40,20 @@
   </fieldset>
 
   <div id="editor" hidden>
-
     <div id="visual" class="visual">
-    <div class="visual-bar">
-    <p class="note" id="visual-msg">Loading your website preview...</p>
-    <div class="visual-actions">
-      <button type="button" class="btn btn-primary" id="visual-save">Save changes to website</button>
-      <button type="button" class="btn btn-ghost" id="visual-discard">Discard unsaved changes</button>
+      <div class="visual-bar">
+        <p class="note" id="visual-msg">Loading your website preview...</p>
+        <div class="visual-actions">
+          <button type="button" class="btn btn-primary" id="visual-save">Save changes to website</button>
+          <button type="button" class="btn btn-ghost" id="visual-discard">Discard unsaved changes</button>
+        </div>
+      </div>
+      <div class="preview-wrap">
+        <iframe id="preview" title="Website preview" src="about:blank"></iframe>
+      </div>
+      <p class="note">Tap text to edit it. Use ▲ Up and ▼ Down to reorder, Remove, or + Add in the tours, gallery, and food menu.</p>
     </div>
-  </div>
-  
-<div class="preview-wrap">
-    <iframe id="preview" title="Website preview" src="about:blank"></iframe>
-  </div>
-  <p class="note">Tap any text, price, or contact line in the preview to edit it. Photos, gallery, food menu, and lists are still in the form below for now.</p>
-</div>
-    
+
     <div id="fields"></div>
     <div class="bar">
       <button class="btn btn-primary" id="save">Save changes to website</button>
@@ -66,30 +70,37 @@
   const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
   const $ = s => document.querySelector(s);
 
-  // Names shown on the add/remove buttons, keyed by list name in site-config.json
-  
+  // Names shown on the buttons, keyed by list name in site-config.json
   const SINGULAR = {
     tours: "tour",
     gallery: "photo",
     methods: "payment method",
-    lines: "contact line"
+    lines: "contact line",
+    inclusions: "inclusion",
+    exclusions: "exclusion",
+    menu: "menu item"
   };
 
   // Blank templates for new items
-  
   const TEMPLATES = {
     tour: () => ({
       id: "tour-" + Date.now().toString(36),
       name: "New tour",
       desc: "[EDIT THIS]",
       duration: "[EDIT THIS]",
-      includes: "[EDIT THIS]",
+      includes: "",
       img: "https://placehold.co/600x400?text=New+Tour",
       adult: 0,
-      child: 0
+      child: 0,
+      inclusions: [],
+      exclusions: [],
+      food: { included: false, details: "" }
     }),
     "payment method": () => ({ label: "New method", details: "[EDIT THIS]" }),
-    "contact line": () => ({ label: "New line", value: "[EDIT THIS]" })
+    "contact line": () => ({ label: "New line", value: "[EDIT THIS]" }),
+    inclusion: () => ({ text: "[EDIT THIS]" }),
+    exclusion: () => ({ text: "[EDIT THIS]" }),
+    "menu item": () => ({ name: "New tray", serves: "Good for 2-3 pax", desc: "[EDIT THIS]", img: "https://placehold.co/600x400?text=New+Tray" })
   };
 
   let token = sessionStorage.getItem("ghToken") || "";
@@ -164,16 +175,20 @@
   function build(obj, path, box, title = "") {
     if (Array.isArray(obj)) {
       const noun = SINGULAR[title] || "item";
+      const last = obj.length - 1;
       obj.forEach((item, i) => {
         const fs = document.createElement("fieldset");
         fs.innerHTML = `<legend>${noun} ${i + 1}</legend>`;
         build(item, [...path, i], fs);
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "btn btn-ghost";
-        del.textContent = `Remove this ${noun}`;
-        del.onclick = () => removeItem(path, i, noun);
-        fs.appendChild(del);
+
+        const bar = document.createElement("div");
+        bar.className = "row-bar";
+        bar.append(
+          moveButton("▲ Up", i === 0, () => moveItem(path, i, i - 1)),
+          moveButton("▼ Down", i === last, () => moveItem(path, i, i + 1)),
+          removeButton(noun, () => removeItem(path, i, noun))
+        );
+        fs.appendChild(bar);
         box.appendChild(fs);
       });
       const add = document.createElement("button");
@@ -196,8 +211,48 @@
     });
   }
 
+  function moveButton(text, disabled, onClick) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-ghost";
+    b.textContent = text;
+    b.disabled = disabled;
+    b.onclick = onClick;
+    return b;
+  }
+
+  function removeButton(noun, onClick) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn btn-ghost";
+    b.textContent = `Remove this ${noun}`;
+    b.onclick = onClick;
+    return b;
+  }
+
+  function moveItem(path, from, to) {
+    const list = getAt(path);
+    if (to < 0 || to >= list.length) return;
+    [list[from], list[to]] = [list[to], list[from]];
+    render();
+    setStatus("Order changed. Click Save to publish the new order.");
+  }
+
   function field(path, value, box) {
     const key = path[path.length - 1];
+
+    if (typeof value === "boolean") {
+      const label = document.createElement("label");
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.checked = value;
+      check.style.width = "auto";
+      check.addEventListener("change", () => setAt(path, check.checked));
+      label.append(check, " " + key);
+      box.appendChild(label);
+      return;
+    }
+
     const label = document.createElement("label");
     label.textContent = key;
     const input = document.createElement(typeof value === "string" && value.length > 90 ? "textarea" : "input");
@@ -208,9 +263,7 @@
     label.appendChild(input);
     box.appendChild(label);
 
-    // Photo fields get a preview and an upload button
-    
-    if (/img|image|src/i.test(key)) {
+    if (/img|image|src|logo/i.test(key)) {
       const thumb = document.createElement("img");
       thumb.className = "thumb";
       thumb.alt = "";
@@ -237,8 +290,6 @@
     }
   }
 
-  // Upload a photo file to the images folder and return its path
-  
   async function uploadPhoto(f) {
     const name = `images/${Date.now()}-${f.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-")}`;
     await gh(name, {
@@ -249,8 +300,6 @@
     return name;
   }
 
-  // Add a new item, or pick a photo for the gallery
-  
   function addItem(path, noun) {
     const list = getAt(path);
     if (noun === "photo") {
@@ -307,28 +356,21 @@
       setStatus("Could not save: " + e.message + ".");
     }
   };
-  
-  /* ===== Visual editor: edit the live page inside the site editor ===== */
-  
-<script>
-  
-  /* ===== Visual editor (Phase 2): edit text, reorder, add, and remove on the live preview ===== */
-  
+
+  /* ===== Visual editor: edit text, reorder, add, and remove on the live preview ===== */
   (() => {
     const frame = document.getElementById("preview");
     const msg = document.getElementById("visual-msg");
     const cap = s => s[0].toUpperCase() + s.slice(1);
 
     // Which grid on the page holds which list in site-config.json
-    
     const GRIDS = {
       "tour-grid": { list: "tours", noun: "tour" },
       "gallery-grid": { list: "gallery", noun: "photo" },
       "menu-grid": { list: "menu", noun: "menu item" }
     };
 
-    // Blank items for "+ Add"
-    
+    // Blank items for "+ Add" in the preview
     const NEW = {
       tours: () => ({
         id: "tour-" + Date.now().toString(36),
@@ -352,7 +394,6 @@
     };
 
     // Open the preview once the editor is connected
-    
     let opened = false;
     const starter = setInterval(() => {
       if (cfg && !opened) {
@@ -367,8 +408,6 @@
       frame.src = "index.html?preview=1";
     }
 
-    // ---------- Config helpers ----------
-    
     function setPath(path, value) {
       const keys = path.split(".");
       let o = cfg;
@@ -386,30 +425,22 @@
       return { label: text.slice(0, i).trim(), value: text.slice(i + 1).trim() };
     }
 
-    // ---------- Setup inside the preview ----------
-    
     function setupFrame() {
       const doc = frame.contentDocument;
       if (!doc) return;
 
-      // Hide the privacy pop-up and loader in the preview only
-      
       doc.getElementById("consent")?.remove();
       doc.getElementById("loader")?.remove();
       doc.body.style.overflow = "";
 
-      // Our tools work; links and page buttons don't run in the preview
-      
       doc.addEventListener("click", onClick, true);
       doc.addEventListener("submit", e => e.preventDefault(), true);
       doc.addEventListener("input", onEdit);
 
-      // Wait until the page script has filled the tours
-      
       const wait = setInterval(() => {
         if (!doc.querySelector("#tour-grid > .card")) return;
         clearInterval(wait);
-        doc.getElementById("menu").hidden = false; // show the food menu in the preview
+        doc.getElementById("menu").hidden = false;
         addStyles(doc);
         renumber();
         msg.textContent = "Tap text to edit. Use ▲ Up and ▼ Down to reorder, Remove, or + Add.";
@@ -437,12 +468,7 @@
       doc.head.appendChild(style);
     }
 
-    // Add arrows, Remove, and + Add to each item in the preview
-    
     function addTools(doc) {
-      
-      // Wrap gallery photos so each one has room for its own tools
-      
       doc.querySelectorAll("#gallery-grid > img").forEach(img => {
         const wrap = doc.createElement("div");
         wrap.className = "ve-item";
@@ -474,8 +500,6 @@
       });
     }
 
-    // Keep the editable text pointing at the right list item after moves or adds
-    
     function markAll(doc) {
       const mark = (el, path, kind) => {
         if (!el) return;
@@ -499,8 +523,6 @@
       doc.querySelectorAll("#payment-list li").forEach((li, i) => mark(li, `payment.methods.${i}`, "pair"));
     }
 
-    // Disable Up on the first item and Down on the last one
-    
     function refreshButtons(doc) {
       Object.keys(GRIDS).forEach(id => {
         const grid = doc.getElementById(id);
@@ -515,19 +537,15 @@
       });
     }
 
-    // Run after any move, add, or remove
-    
     function renumber() {
       const doc = frame.contentDocument;
       if (!doc) return;
       addTools(doc);
       markAll(doc);
       refreshButtons(doc);
-      render(); // refresh the form below so it matches
+      render();
     }
 
-    // ---------- Clicks inside the preview ----------
-    
     function onClick(e) {
       const tool = e.target.closest("[data-vt]");
       if (tool) {
@@ -631,8 +649,6 @@
       renumber();
     }
 
-    // ---------- Text edits in the preview ----------
-    
     function onEdit(e) {
       const el = e.target.closest("[data-ve-path]");
       if (!el) return;
@@ -657,8 +673,6 @@
       setStatus("Unsaved changes. Click Save changes to website when you're done.");
     }
 
-    // ---------- Top buttons ----------
-    
     document.getElementById("visual-save").onclick = () => document.getElementById("save").click();
     document.getElementById("visual-discard").onclick = async () => {
       if (!confirm("Discard all unsaved changes, including reordering, and reload the saved version?")) return;
