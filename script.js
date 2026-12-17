@@ -443,14 +443,15 @@ init().catch(() => toast("Could not load site content. Please refresh the page."
   // The editor's preview shows every section so they can all be edited
   if (new URLSearchParams(location.search).has("preview")) return;
 
-  const VIEWS = ["about", "tours", "gallery", "faq", "contact", "booking"];
+  const VIEWS = ["about us", "tours", "food menu", "gallery", "faq", "contact", "booking"];
   const VIEW_OF = {
     about: "about", why: "about",
     tours: "tours",
+    food menu: "food menu",
     gallery: "gallery",
     faq: "faq",
     contact: "contact", social: "contact",
-    booking: "booking", menu: "tours"
+    booking: "booking", menu: "menu"
   };
   const DEFAULT = "about";
 
