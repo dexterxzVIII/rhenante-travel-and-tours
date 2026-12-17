@@ -450,7 +450,7 @@ init().catch(() => toast("Could not load site content. Please refresh the page."
     gallery: "gallery",
     faq: "faq",
     contact: "contact", social: "contact",
-    booking: "booking", menu: "booking"
+    booking: "booking", menu: "tours"
   };
   const DEFAULT = "about";
 
