@@ -5,8 +5,14 @@
   },
   "contact": {
     "lines": [
-      { "label": "Phone", "value": "+639651940900" },
-      { "label": "Email", "value": "rhenantetravelandtours@gmail.com" }
+      {
+        "label": "Phone",
+        "value": "+639651940900"
+      },
+      {
+        "label": "Email",
+        "value": "rhenantetravelandtours@gmail.com"
+      }
     ],
     "messengerLink": "https://m.me/rhenante.phadada",
     "textNumber": "+639606054860",
@@ -27,10 +33,22 @@
     "text": "We are a small local tour team based in Samal Island. We started this business to share the places we love with visitors and families."
   },
   "faq": [
-    { "q": "How do I get to Samal from Davao City?", "a": "Message us on Messenger or call us for the current ferry and vehicle options." },
-    { "q": "What should I bring?", "a": "Swimwear, sunscreen, towel, extra clothes, a dry bag, and cash for entrance fees." },
-    { "q": "What is your cancellation and bad weather policy?", "a": "Free rescheduling if we cancel due to weather. Cancellations at least 3 days ahead get a refund minus a small fee." },
-    { "q": "How do payment and deposits work?", "a": "We confirm your booking first, then send payment instructions. A deposit of 50% is required to hold your date." }
+    {
+      "q": "How do I get to Samal from Davao City?",
+      "a": "Message us on Messenger or call us for the current ferry and vehicle options."
+    },
+    {
+      "q": "What should I bring?",
+      "a": "Swimwear, sunscreen, towel, extra clothes, a dry bag, and cash for entrance fees."
+    },
+    {
+      "q": "What is your cancellation and bad weather policy?",
+      "a": "Free rescheduling if we cancel due to weather. Cancellations at least 3 days ahead get a refund minus a small fee."
+    },
+    {
+      "q": "How do payment and deposits work?",
+      "a": "We confirm your booking first, then send payment instructions. A deposit of 50% is required to hold your date."
+    }
   ],
   "footer": {
     "text": "Island Garden City of Samal, Davao del Norte, Philippines",
@@ -39,8 +57,14 @@
   },
   "payment": {
     "methods": [
-      { "label": "GCash", "details": "Renante Padada | 09651940900" },
-      { "label": "Cash", "details": "Cash payment is accepted before, during, or after the tour." }
+      {
+        "label": "GCash",
+        "details": "Renante Padada | 09651940900"
+      },
+      {
+        "label": "Cash",
+        "details": "Cash payment is accepted before, during, or after the tour."
+      }
     ]
   },
   "tours": [
@@ -54,13 +78,24 @@
       "adult": 900,
       "child": 500,
       "inclusions": [
-        { "text": "Registered tour guide" },
-        { "text": "Charter boat" },
-        { "text": "Snorkeling gear (for rent)" },
-        { "text": "Life vest" }
+        {
+          "text": "Registered tour guide"
+        },
+        {
+          "text": "Charter boat"
+        },
+        {
+          "text": "Snorkeling gear (for rent)"
+        },
+        {
+          "text": "Life vest"
+        }
       ],
       "exclusions": [],
-      "food": { "included": false, "details": "" }
+      "food": {
+        "included": false,
+        "details": ""
+      }
     },
     {
       "id": "inland-tour",
@@ -72,12 +107,21 @@
       "adult": 800,
       "child": 200,
       "inclusions": [
-        { "text": "Guide" },
-        { "text": "Entrance fees" },
-        { "text": "Foods" }
+        {
+          "text": "Guide"
+        },
+        {
+          "text": "Entrance fees"
+        },
+        {
+          "text": "Foods"
+        }
       ],
       "exclusions": [],
-      "food": { "included": false, "details": "" }
+      "food": {
+        "included": false,
+        "details": ""
+      }
     },
     {
       "id": "joiner-tour",
@@ -89,23 +133,61 @@
       "adult": 900,
       "child": 500,
       "inclusions": [
-        { "text": "Visit nearby islands by boat" },
-        { "text": "Swimming and snorkeling stops" },
-        { "text": "Other activities" }
+        {
+          "text": "Visit nearby islands by boat"
+        },
+        {
+          "text": "Swimming and snorkeling stops"
+        },
+        {
+          "text": "Other activities"
+        }
       ],
       "exclusions": [],
-      "food": { "included": false, "details": "" }
+      "food": {
+        "included": false,
+        "details": ""
+      }
     }
   ],
   "gallery": [
-    { "src": "https://placehold.co/600x400?text=Photo+1", "alt": "Beach view on Samal Island" },
-    { "src": "https://placehold.co/600x400?text=Photo+2", "alt": "Tourists on an island hopping boat" },
-    { "src": "https://placehold.co/600x400?text=Photo+3", "alt": "Waterfall in the Samal jungle" }
+    {
+      "src": "https://placehold.co/600x400?text=Photo+1",
+      "alt": "Beach view on Samal Island"
+    },
+    {
+      "src": "https://placehold.co/600x400?text=Photo+2",
+      "alt": "Tourists on an island hopping boat"
+    },
+    {
+      "src": "https://placehold.co/600x400?text=Photo+3",
+      "alt": "Waterfall in the Samal jungle"
+    }
   ],
   "menu": [
-    { "name": "Grilled Fish Tray", "serves": "Good for 2-3 pax", "desc": "Fresh catch, rice, and vegetables. [EDIT THIS]", "img": "https://placehold.co/600x400?text=Grilled+Fish" },
-    { "name": "Chicken Adobo Tray", "serves": "Good for 2-3 pax", "desc": "Chicken adobo with rice. [EDIT THIS]", "img": "https://placehold.co/600x400?text=Chicken+Adobo" },
-    { "name": "Pancit Canton Tray", "serves": "Good for 4-5 pax", "desc": "Pancit with vegetables. [EDIT THIS]", "img": "https://placehold.co/600x400?text=Pancit" },
-    { "name": "Fresh Fruit Platter", "serves": "Good for 2-3 pax", "desc": "Seasonal fruits. [EDIT THIS]", "img": "https://placehold.co/600x400?text=Fruit+Platter" }
+    {
+      "name": "Grilled Fish Tray",
+      "serves": "Good for 2-3 pax",
+      "desc": "Fresh catch, rice, and vegetables. [EDIT THIS]",
+      "img": "https://placehold.co/600x400?text=Grilled+Fish"
+    },
+    {
+      "name": "Chicken Adobo Tray",
+      "serves": "Good for 2-3 pax",
+      "desc": "Chicken adobo with rice. [EDIT THIS]",
+      "img": "https://placehold.co/600x400?text=Chicken+Adobo"
+    },
+    {
+      "name": "Pancit Canton Tray",
+      "serves": "Good for 4-5 pax",
+      "desc": "Pancit with vegetables. [EDIT THIS]",
+      "img": "https://placehold.co/600x400?text=Pancit"
+    },
+    {
+      "name": "Fresh Fruit Platter",
+      "serves": "Good for 2-3 pax",
+      "desc": "Seasonal fruits. [EDIT THIS]",
+      "img": "https://placehold.co/600x400?text=Fruit+Platter"
+    }
   ]
 }
