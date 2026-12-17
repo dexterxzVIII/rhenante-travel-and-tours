@@ -470,3 +470,11 @@ a:hover { color: var(--teal); }
     var(--logo-bg, none) center / 60% auto no-repeat fixed,
     var(--hero-img, linear-gradient(135deg, var(--navy), var(--ocean))) center / cover no-repeat fixed;
 }
+
+/* ===== Sections sit on a panel above the fixed background ===== */
+#about, #tours, #why, #gallery, #faq, #menu, #booking, #contact, #social {
+  position: relative;
+  background-color: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(4px);
+}
+#why, #faq, #contact { background-color: rgba(246, 239, 226, .94); }
