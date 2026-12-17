@@ -1,2 +1,2 @@
 # rhenante-travel-and-tours
-Official website of Rhenante Travel and Tours, offering island tours and online booking in Samal Island, Davao del Norte, Philippines.
+Rhenante Travel & Tours is a website for a tour business in Samal Island, Davao del Norte, Philippines. It presents island hopping, land tours, and joiner packages, and allows guests to submit booking requests and select optional meals. The site is built with HTML, CSS, and JavaScript and hosted on GitHub Pages. Tour details, prices, and contact information are maintained in site-config.json, which the site editor updates. All changes are recorded in the repository history.
