@@ -526,3 +526,63 @@ a:hover { color: var(--teal); }
 /* Sections are see-through, so the soft logo shows behind them */
 #about, #tours, #gallery, #menu, #booking, #social { background-color: rgba(255, 255, 255, .86); backdrop-filter: blur(3px); }
 #why, #faq, #contact { background-color: rgba(246, 239, 226, .86); backdrop-filter: blur(3px); }
+
+/* ===== Massively layout: white panel, tab bar, dim flyer background ===== */
+
+/* Dim the flyer so the white panel and text stand out */
+.hero-bg-main {
+  filter: blur(calc(var(--p, 0) * 9px)) brightness(.55) saturate(.9);
+}
+
+/* Tab bar sits at the boundary, aligned with the panel */
+.tabbar {
+  position: relative; z-index: 6;
+  display: flex; justify-content: space-between; align-items: stretch;
+  max-width: 1100px; margin: 0 auto;
+  background: rgba(14, 24, 38, .72);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.tabbar .tabs { display: flex; flex-wrap: wrap; }
+.tabbar .tabs a,
+.tabbar .tab-social a {
+  display: flex; align-items: center; min-height: 52px;
+  padding: .9rem 1.3rem; color: #fff; text-decoration: none;
+  font: 700 .78rem "Poppins", sans-serif; letter-spacing: .14em; text-transform: uppercase;
+}
+.tabbar .tabs a:hover { background: rgba(255, 255, 255, .12); }
+.tabbar .tabs a.active { background: #fff; color: #0b2540; }
+.tabbar .tabs a.tab-cta { background: var(--green); }
+.tabbar .tabs a.tab-cta.active { background: #fff; color: var(--green); }
+.tabbar .tab-social { display: flex; align-items: center; padding-right: .6rem; }
+.tabbar .tab-social a { padding: .6rem .8rem; font-size: .7rem; color: #cfe9f2; }
+.tabbar .tab-social a:hover { color: #fff; }
+
+/* White panel that holds all the content */
+.panel {
+  position: relative; z-index: 2;
+  max-width: 1100px; margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 0 40px rgba(0, 0, 0, .35);
+}
+
+/* Sections inside the panel: no separate colored blocks */
+.panel > section,
+.panel > footer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-left: clamp(1.25rem, 4vw, 3rem);
+  padding-right: clamp(1.25rem, 4vw, 3rem);
+}
+.panel > section.alt { background: #f6f3ec !important; }
+.panel h2 { text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
+.panel > footer { background: #0b2540 !important; color: #c9dbe6; }
+.panel > footer a { color: #9ff0ea; }
+.panel > footer strong { color: #fff; }
+
+/* Phones: hide the tab bar, use the ☰ side menu instead */
+@media (max-width: 899px) {
+  .tabbar { display: none; }
+  .panel { margin: 0; }
+  .panel > section, .panel > footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
