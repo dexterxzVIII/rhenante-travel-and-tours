@@ -462,3 +462,11 @@ a:hover { color: var(--teal); }
   margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .85rem;
 }
 .copy-links a { margin-left: .75rem; }
+
+/* ===== Logo as a fixed background (like the Massively template) ===== */
+.hero {
+  background:
+    linear-gradient(160deg, rgba(11, 37, 64, .72), rgba(11, 110, 153, .6)),
+    var(--logo-bg, none) center / 60% auto no-repeat fixed,
+    var(--hero-img, linear-gradient(135deg, var(--navy), var(--ocean))) center / cover no-repeat fixed;
+}
