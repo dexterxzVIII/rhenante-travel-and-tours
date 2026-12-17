@@ -40,6 +40,11 @@ async function init() {
   });
   document.documentElement.style.setProperty("--hero-img", `url("${CFG.hero.image}")`);
 
+    // Logo as the fixed background behind the hero
+  if (CFG.brand?.logo) {
+    document.documentElement.style.setProperty("--logo-bg", `url("${CFG.brand.logo}")`);
+  }
+
   // Logo in the header and the browser tab
   
   if (CFG.brand?.logo) {
