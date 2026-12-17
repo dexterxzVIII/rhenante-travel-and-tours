@@ -431,3 +431,24 @@ init().catch(() => toast("Could not load site content. Please refresh the page."
       document.querySelector(".menu-btn")?.setAttribute("aria-expanded", "false");
     }));
 })();
+
+/* ===== Tab bar highlights the section in view ===== */
+(() => {
+  const links = [...document.querySelectorAll(".tabbar .tabs a")];
+  const pairs = links
+    .map(a => ({ a, sec: document.querySelector(a.getAttribute("href")) }))
+    .filter(p => p.sec);
+  if (!pairs.length) return;
+
+  const spy = () => {
+    const line = window.innerHeight * 0.35;
+    let current = null;
+    pairs.forEach(p => {
+      if (!p.sec.hidden && p.sec.getBoundingClientRect().top <= line) current = p;
+    });
+    pairs.forEach(p => p.a.classList.toggle("active", p === current));
+  };
+  window.addEventListener("scroll", spy, { passive: true });
+  window.addEventListener("resize", spy);
+  spy();
+})();
