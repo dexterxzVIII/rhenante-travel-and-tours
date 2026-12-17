@@ -19,7 +19,7 @@
   "hero": {
     "eyebrow": "Island Garden City of Samal, Davao del Norte, Philippines",
     "title": "Discover Samal Island with Rhenante Travel & Tours",
-    "subtitle": "Explore Samal with island hopping, land tours, and joiner packages, with easy trips from Davao City.",
+    "subtitle": "Explore Samal Island through Island Hopping, Land Tours, and Joiner packages.",
     "image": "images/hero.jpg"
   },
   "payment": {
@@ -43,7 +43,11 @@
       "includes": "Registered tour guide, charter boat, snorkeling gear (for rent), life vest.",
       "img": "https://placehold.co/600x400?text=Island+Hopping",
       "adult": 900,
-      "child": 500
+      "child": 500,
+      "food": {
+        "included": false,
+        "details": ""
+      }
     },
     {
       "id": "inland-tour",
