@@ -180,14 +180,23 @@
 
   <!-- Food menu: appears only for tours that include food -->
   
-  <section id="menu" class="alt" hidden>
-    <div class="wrap">
-      <h2>Food Menu</h2>
-      <p class="note">Choose food for any tour that includes it. Tick the number of trays you want. Your choices are added to your booking request.</p>
-      <div id="menu-grid" class="grid"></div>
-      <div id="food-summary" class="food-summary">No food selected yet.</div>
+  <section id="menu" class="alt">
+  <div class="wrap">
+    <h2>Food Menu</h2>
+    <div class="food-tick-box">
+      <label class="food-tick">
+        <input type="checkbox" id="food-tick">
+        <span>
+          <strong>Add food to my booking</strong>
+          <small>Tick this to choose trays. Leave it unticked for the tour only.</small>
+        </span>
+      </label>
     </div>
-  </section>
+    <p class="note">Tick the number of trays you want. Your choices are added to your booking request.</p>
+    <div id="menu-grid" class="grid"></div>
+    <div id="food-summary" class="food-summary">No food selected yet.</div>
+  </div>
+</section>
 
   <section id="booking">
     <div class="wrap narrow">
