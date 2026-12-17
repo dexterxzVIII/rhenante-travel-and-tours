@@ -407,3 +407,27 @@ init().catch(() => toast("Could not load site content. Please refresh the page."
     lastY = y;
   }, { passive: true });
 })();
+
+/* ===== Background logo fades and blurs as the guest scrolls ===== */
+(() => {
+  if (!document.querySelector(".hero-bg")) return;
+  const root = document.documentElement;
+  const update = () => {
+    const p = Math.min(1, window.scrollY / (window.innerHeight * 0.8));
+    root.style.setProperty("--p", p.toFixed(3));
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
+/* ===== Side menu close button (✕) ===== */
+(() => {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  document.querySelectorAll(".menu-close").forEach(b =>
+    b.addEventListener("click", () => {
+      header.classList.remove("open");
+      document.querySelector(".menu-btn")?.setAttribute("aria-expanded", "false");
+    }));
+})();
