@@ -304,7 +304,7 @@ Name: ${el.fullname.value || "(not given)"}`;
       el.tour.value = card.querySelector("[data-tour]").dataset.tour;
       estimate();
       toggleMenu();
-      $(food ? "#menu" : "#booking").scrollIntoView({ behavior: "smooth" });
+      location.hash = "booking";
       return;
     }
     if (share) shareTo(share.dataset.share);
@@ -432,23 +432,54 @@ init().catch(() => toast("Could not load site content. Please refresh the page."
     }));
 })();
 
-/* ===== Tab bar highlights the section in view ===== */
+/* ===== Massively-style tabs: one section shows at a time ===== */
 (() => {
-  const links = [...document.querySelectorAll(".tabbar .tabs a")];
-  const pairs = links
-    .map(a => ({ a, sec: document.querySelector(a.getAttribute("href")) }))
-    .filter(p => p.sec);
-  if (!pairs.length) return;
+  // The editor's preview shows every section so they can all be edited
+  if (new URLSearchParams(location.search).has("preview")) return;
 
-  const spy = () => {
-    const line = window.innerHeight * 0.35;
-    let current = null;
-    pairs.forEach(p => {
-      if (!p.sec.hidden && p.sec.getBoundingClientRect().top <= line) current = p;
-    });
-    pairs.forEach(p => p.a.classList.toggle("active", p === current));
+  const VIEWS = ["about", "tours", "gallery", "faq", "contact", "booking"];
+  const VIEW_OF = {
+    about: "about", why: "about",
+    tours: "tours",
+    gallery: "gallery",
+    faq: "faq",
+    contact: "contact", social: "contact",
+    booking: "booking", menu: "booking"
   };
-  window.addEventListener("scroll", spy, { passive: true });
-  window.addEventListener("resize", spy);
-  spy();
+  const DEFAULT = "about";
+
+  // Tag each section with the view it belongs to
+  Object.entries(VIEW_OF).forEach(([id, view]) => {
+    const el = document.getElementById(id);
+    if (el) el.dataset.view = view;
+  });
+
+  const tabbar = document.querySelector(".tabbar");
+  const tabLinks = [...document.querySelectorAll(".tabbar .tabs a")];
+
+  function showView(view, scroll) {
+    if (!VIEWS.includes(view)) view = DEFAULT;
+    document.querySelectorAll("[data-view]").forEach(el => {
+      el.classList.toggle("view-off", el.dataset.view !== view);
+    });
+    tabLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + view));
+    if (scroll) {
+      const isDesktop = tabbar && getComputedStyle(tabbar).display !== "none";
+      (isDesktop ? tabbar : document.querySelector(".panel"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function fromHash(scroll) {
+    const h = location.hash.replace("#", "");
+    if (h === "top") {
+      showView(DEFAULT, false);
+      if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const view = VIEW_OF[h] || (VIEWS.includes(h) ? h : null);
+    showView(view || DEFAULT, scroll && !!view);
+  }
+
+  window.addEventListener("hashchange", () => fromHash(true));
+  fromHash(false);
 })();
