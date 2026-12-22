@@ -647,37 +647,43 @@ a:hover { color: var(--teal); }
   }
 }
 
-/* ===== Phone held upright: full-screen banner and hero, same as the PC ===== */
+/* ===== Phone held upright: whole flyer centered, hero over it, PC-style blurred background ===== */
 @media (max-width: 899px) and (orientation: portrait) {
   .hero-bg {
     display: block;
     background: #0b2540;
   }
   .hero-bg-blur {
-    display: none;
-  }
-  .hero-bg-main {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: auto;
-    height: auto;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    transform: none;
-    aspect-ratio: auto;
-    border-radius: 0;
-    box-shadow: none;
+    display: block;
     background-image: url("images/banner-portrait.jpg");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
-    background-color: #0b2540;
-    filter: brightness(.6) saturate(.9);
-    opacity: calc(1 - var(--p, 0) * .6);
+    filter: blur(26px) brightness(.45);
+    transform: scale(1.08);
+  }
+  .hero-bg-main {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: min(92vw, 420px);
+    height: auto;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: 1080 / 1350;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    background-image: url("images/banner-portrait.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: transparent;
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .45);
+    filter: brightness(.7) saturate(.95);
+    opacity: calc(1 - var(--p, 0) * .5);
   }
   .hero {
     min-height: 100vh;
