@@ -646,3 +646,17 @@ a:hover { color: var(--teal); }
     background-color: #0b2540;
   }
 }
+
+/* ===== Phone held upright: show the portrait banner ===== */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero-bg-main {
+    background-image: url("images/banner-portrait.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #0b2540;
+  }
+  .hero-bg-blur {
+    background-image: url("images/banner-portrait.jpg");
+  }
+}
