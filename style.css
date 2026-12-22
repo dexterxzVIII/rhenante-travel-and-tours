@@ -635,3 +635,17 @@ a:hover { color: var(--teal); }
 .food-tick small { color: var(--muted); }
 #menu.food-off .card { opacity: .5; filter: grayscale(.5); }
 #menu.food-off .qty input { background: #eef2f5; cursor: not-allowed; }
+
+/* ===== Phone-only: lighter background, no fixed effect or heavy blur ===== */
+@media (max-width: 899px) {
+  .hero-bg { position: absolute; height: 100%; }
+  .hero-bg-blur { display: none; }
+  .hero-bg-main {
+    filter: brightness(.55) saturate(.9);
+    opacity: calc(1 - var(--p, 0) * .5);
+    will-change: opacity;
+  }
+  .hero { background-attachment: scroll; }
+  .panel > section, .panel > footer { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .tabbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
