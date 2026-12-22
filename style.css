@@ -649,3 +649,27 @@ a:hover { color: var(--teal); }
   .panel > section, .panel > footer { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   .tabbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* ===== Phone banner: full flyer shown in portrait, desktop unchanged ===== */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero-bg-main {
+    background-size: contain;
+    background-color: #0b2540;
+    filter: brightness(.6) saturate(.9);
+  }
+  .hero-bg-blur {
+    background-size: cover;
+  }
+  .hero {
+    min-height: 100svh;
+    padding-top: 5.5rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Keep the banner steady on iPhone and Android when the address bar moves */
+@supports (height: 100svh) {
+  @media (max-width: 899px) {
+    .hero-bg { height: 100svh; }
+  }
+}
