@@ -650,26 +650,21 @@ a:hover { color: var(--teal); }
   .tabbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
-/* ===== Phone banner: full flyer shown in portrait, desktop unchanged ===== */
+/* ===== Phone banner: flyer keeps its shape, no stretching or cropping ===== */
 @media (max-width: 899px) and (orientation: portrait) {
-  .hero-bg-main {
+  .hero-bg-main,
+  .hero-bg-blur {
     background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  .hero-bg-main {
     background-color: #0b2540;
     filter: brightness(.6) saturate(.9);
-  }
-  .hero-bg-blur {
-    background-size: cover;
   }
   .hero {
     min-height: 100svh;
     padding-top: 5.5rem;
     padding-bottom: 3rem;
-  }
-}
-
-/* Keep the banner steady on iPhone and Android when the address bar moves */
-@supports (height: 100svh) {
-  @media (max-width: 899px) {
-    .hero-bg { height: 100svh; }
   }
 }
