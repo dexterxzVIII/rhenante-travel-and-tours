@@ -647,16 +647,21 @@ a:hover { color: var(--teal); }
   }
 }
 
-/* ===== Phone held upright: show the portrait banner ===== */
+/* ===== Phone held upright: whole portrait banner, no cropping ===== */
 @media (max-width: 899px) and (orientation: portrait) {
   .hero-bg-main {
     background-image: url("images/banner-portrait.jpg");
     background-size: contain;
     background-repeat: no-repeat;
-    background-position: center;
+    background-position: center center;
     background-color: #0b2540;
   }
   .hero-bg-blur {
     background-image: url("images/banner-portrait.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: #0b2540;
+    filter: blur(14px) brightness(.5);
   }
 }
