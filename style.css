@@ -647,21 +647,30 @@ a:hover { color: var(--teal); }
   }
 }
 
-/* ===== Phone held upright: whole portrait banner, no cropping ===== */
+/* ===== Phone held upright: whole portrait banner, centered, no cropping ===== */
 @media (max-width: 899px) and (orientation: portrait) {
-  .hero-bg-main {
-    background-image: url("images/banner-portrait.jpg");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-color: #0b2540;
+  .hero-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b2540;
   }
   .hero-bg-blur {
+    display: none;
+  }
+  .hero-bg-main {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    max-height: 100vh;
     background-image: url("images/banner-portrait.jpg");
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center center;
-    background-color: #0b2540;
-    filter: blur(14px) brightness(.5);
+    background-color: transparent;
+    filter: none;
+    opacity: calc(1 - var(--p, 0) * .5);
   }
 }
