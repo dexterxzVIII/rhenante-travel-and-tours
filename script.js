@@ -414,16 +414,24 @@ init().catch(() => toast("Could not load site content. Please refresh the page."
   }, { passive: true });
 })();
 
-/* ===== Background logo fades and blurs as the guest scrolls ===== */
+/* ===== Background logo fades as the guest scrolls (smooth on phones) ===== */
 (() => {
   if (!document.querySelector(".hero-bg")) return;
   const root = document.documentElement;
+  let queued = false;
   const update = () => {
+    queued = false;
     const p = Math.min(1, window.scrollY / (window.innerHeight * 0.8));
     root.style.setProperty("--p", p.toFixed(3));
   };
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
+  const request = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
   update();
 })();
 
