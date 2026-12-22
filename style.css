@@ -635,3 +635,14 @@ a:hover { color: var(--teal); }
 .food-tick small { color: var(--muted); }
 #menu.food-off .card { opacity: .5; filter: grayscale(.5); }
 #menu.food-off .qty input { background: #eef2f5; cursor: not-allowed; }
+
+/* ===== Phone only, held upright: whole flyer with space around it ===== */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero-bg-main {
+    inset: 7vh 5vw;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #0b2540;
+  }
+}
