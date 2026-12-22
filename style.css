@@ -647,35 +647,35 @@ a:hover { color: var(--teal); }
   }
 }
 
-/* ===== Phone held upright: portrait banner centered, whole image shown ===== */
+/* ===== Phone held upright: full-screen banner, same atmosphere as the PC ===== */
 @media (max-width: 899px) and (orientation: portrait) {
-  .hero-bg {
-    display: block;
-    background: #0b2540;
-  }
   .hero-bg-blur {
-    display: none;
+    display: block;
+    background-image: url("images/banner-portrait.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(26px) brightness(.5);
+    transform: scale(1.08);
   }
   .hero-bg-main {
-    position: absolute;
-    top: 50%;
-    bottom: auto;
-    left: 0;
+    top: 0;
     right: 0;
-    margin: 0 auto;
-    transform: translateY(-50%);
-    width: min(88vw, 420px);
+    bottom: 0;
+    left: 0;
+    width: auto;
     height: auto;
-    aspect-ratio: 1080 / 1350;
-    max-height: 90svh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    transform: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
     background-image: url("images/banner-portrait.jpg");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-color: transparent;
-    border-radius: 14px;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, .4);
-    filter: none;
-    opacity: calc(1 - var(--p, 0) * .5);
+    background-size: cover;
+    background-position: center;
+    background-color: #0b2540;
+    filter: brightness(.6) saturate(.9);
+    opacity: calc(1 - var(--p, 0) * .6);
   }
 }
