@@ -647,21 +647,21 @@ a:hover { color: var(--teal); }
   }
 }
 
-/* ===== Phone held upright: full-screen banner, same atmosphere as the PC ===== */
+/* ===== Phone held upright: full-screen banner and hero, same as the PC ===== */
 @media (max-width: 899px) and (orientation: portrait) {
-  .hero-bg-blur {
+  .hero-bg {
     display: block;
-    background-image: url("images/banner-portrait.jpg");
-    background-size: cover;
-    background-position: center;
-    filter: blur(26px) brightness(.5);
-    transform: scale(1.08);
+    background: #0b2540;
+  }
+  .hero-bg-blur {
+    display: none;
   }
   .hero-bg-main {
+    position: absolute;
     top: 0;
+    left: 0;
     right: 0;
     bottom: 0;
-    left: 0;
     width: auto;
     height: auto;
     max-width: none;
@@ -673,9 +673,18 @@ a:hover { color: var(--teal); }
     box-shadow: none;
     background-image: url("images/banner-portrait.jpg");
     background-size: cover;
-    background-position: center;
+    background-repeat: no-repeat;
+    background-position: center center;
     background-color: #0b2540;
     filter: brightness(.6) saturate(.9);
     opacity: calc(1 - var(--p, 0) * .6);
+  }
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 1.25rem 4rem;
   }
 }
