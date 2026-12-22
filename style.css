@@ -668,3 +668,27 @@ a:hover { color: var(--teal); }
     padding-bottom: 3rem;
   }
 }
+
+/* ===== Phone banner: whole flyer in a portrait frame with space around it ===== */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero-bg-main {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    width: 88vw;
+    height: 72vh;
+    height: 72svh;
+    transform: translate(-50%, -50%);
+    background-color: #0b2540;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .4);
+    filter: brightness(.6) saturate(.9);
+  }
+  .hero-bg-blur {
+    background-size: cover;
+  }
+}
